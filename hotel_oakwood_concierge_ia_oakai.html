@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Oakwood — Av. Paulista, 125 | Concierge Oakai</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        oak: {
+                            forest: '#14291E',      // Verde-floresta profundo
+                            forestLight: '#1E3A2B', // Verde-floresta médio
+                            cream: '#F7F4EE',       // Creme sofisticado
+                            sand: '#EBE5D8',        // Areia suave
+                            wood: '#8C6239',        // Carvalho/madeira
+                            woodDark: '#6B4725',    // Carvalho escuro
+                            gold: '#C5A059',        // Dourado suave
+                            goldLight: '#DEC083',   // Dourado claro
+                            charcoal: '#242422',    // Texto principal
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #F7F4EE; }
+        ::-webkit-scrollbar-thumb { background: #C5A059; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8C6239; }
+
+        .chat-message-enter {
+            animation: fadeInUp 0.25s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .typing-dot {
+            animation: typingBounce 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+        .glass-header {
+            background: rgba(20, 41, 30, 0.94);
+            backdrop-filter: blur(12px);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-oak-cream text-oak-charcoal font-sans antialiased selection:bg-oak-gold/30 selection:text-oak-forest">
+
+    <!-- ==================== CABEÇALHO / NAVEGAÇÃO ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-header border-b border-oak-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#inicio" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-full border border-oak-gold/60 flex items-center justify-center bg-oak-forestLight group-hover:border-oak-gold transition">
+                        <i data-lucide="trees" class="w-5 h-5 text-oak-gold"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl font-semibold tracking-wider text-oak-cream block leading-none">HOTEL OAKWOOD</span>
+                        <span class="text-[10px] tracking-[0.22em] text-oak-gold uppercase block mt-0.5">Av. Paulista, 125</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-7 text-sm font-light tracking-wide text-oak-cream/90">
+                    <a href="#comodidades" class="hover:text-oak-gold transition">Comodidades</a>
+                    <a href="#grill" class="hover:text-oak-gold transition">Oakwood Grill</a>
+                    <a href="#spa" class="hover:text-oak-gold transition">Spa</a>
+                    <a href="#politicas" class="hover:text-oak-gold transition">Políticas</a>
+                    <a href="#guia-local" class="hover:text-oak-gold transition">Guia Local</a>
+                    <a href="#reservas" class="hover:text-oak-gold transition">Minhas Reservas</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="flex items-center space-x-3">
+                    <button onclick="openChat()" class="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full bg-oak-gold hover:bg-oak-goldLight text-oak-forest font-medium text-sm transition shadow-lg shadow-black/20">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Falar com Oakai</span>
+                        <span class="sm:hidden">Oakai</span>
+                    </button>
+                    <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg text-oak-cream hover:bg-oak-forestLight transition" aria-label="Abrir menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-oak-forest border-t border-oak-gold/20 px-4 pt-2 pb-6 space-y-2">
+            <a href="#comodidades" class="block py-2.5 text-oak-cream/90 hover:text-oak-gold border-b border-white/5">Comodidades & Informações</a>
+            <a href="#grill" class="block py-2.5 text-oak-cream/90 hover:text-oak-gold border-b border-white/5">Oakwood Grill</a>
+            <a href="#spa" class="block py-2.5 text-oak-cream/90 hover:text-oak-gold border-b border-white/5">Spa</a>
+            <a href="#politicas" class="block py-2.5 text-oak-cream/90 hover:text-oak-gold border-b border-white/5">Políticas do Hotel</a>
+            <a href="#guia-local" class="block py-2.5 text-oak-cream/90 hover:text-oak-gold border-b border-white/5">Guia Local</a>
+            <a href="#reservas" class="block py-2.5 text-oak-cream/90 hover:text-oak-gold">Minhas Reservas Internas</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="inicio" class="relative min-h-[88vh] flex items-center justify-center pt-20 overflow-hidden bg-oak-forest">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1542314831-c6a4d14d8373?auto=format&fit=crop&w=1920&q=80"
+                 onerror="this.src='https://placehold.co/1920x1080/14291E/C5A059?text=Hotel+Oakwood'"
+                 alt="Fachada e arquitetura do Hotel Oakwood"
+                 class="w-full h-full object-cover opacity-50 scale-105">
+            <div class="absolute inset-0 bg-gradient-to-b from-oak-forest/75 via-oak-forest/55 to-oak-forest/95"></div>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center py-16">
+            <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-oak-forestLight/80 border border-oak-gold/40 text-oak-gold text-xs tracking-[0.2em] uppercase mb-8">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                <span>Av. Paulista, 125</span>
+            </div>
+
+            <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-medium text-oak-cream leading-tight mb-6">
+                Hotel <span class="italic text-oak-goldLight">Oakwood</span>
+            </h1>
+
+            <p class="text-oak-cream/85 text-lg sm:text-xl font-light max-w-2xl mx-auto mb-10 leading-relaxed">
+                Wi-Fi gratuito em todos os quartos e áreas comuns, academia 24/7, gastronômia no Oakwood Grill e relaxamento no Spa. Conte com o nosso concierge virtual <strong>Oakai</strong> para dúvidas e reservas internas.
+            </p>
+
+            <!-- Info Bar Check-in / Check-out -->
+            <div class="inline-flex flex-col sm:flex-row items-center divide-y sm:divide-y-0 sm:divide-x divide-oak-gold/30 bg-oak-forestLight/80 backdrop-blur-md border border-oak-gold/30 rounded-2xl px-6 py-4 mb-10 text-sm text-oak-cream">
+                <div class="pb-3 sm:pb-0 sm:pr-6 flex items-center space-x-2.5">
+                    <i data-lucide="log-in" class="w-4 h-4 text-oak-gold"></i>
+                    <span>Check-in: <strong>15:00</strong> (3:00 PM)</span>
+                </div>
+                <div class="pt-3 sm:pt-0 sm:pl-6 flex items-center space-x-2.5">
+                    <i data-lucide="log-out" class="w-4 h-4 text-oak-gold"></i>
+                    <span>Check-out: <strong>11:00</strong> (11:00 AM)</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="openChat()" class="w-full sm:w-auto px-8 py-4 rounded-full bg-oak-gold hover:bg-oak-goldLight text-oak-forest font-semibold transition shadow-xl flex items-center justify-center space-x-2">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>Conversar com Oakai</span>
+                </button>
+                <a href="#grill" class="w-full sm:w-auto px-8 py-4 rounded-full bg-transparent border border-oak-cream/60 text-oak-cream hover:border-oak-gold hover:text-oak-gold font-medium transition">
+                    Ver Oakwood Grill & Spa
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== COMODIDADES & INFORMAÇÕES GERAIS ==================== -->
+    <section id="comodidades" class="py-24 bg-oak-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-oak-wood text-xs font-semibold tracking-[0.25em] uppercase">Informações Oficiais</span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-oak-forest font-medium mt-3 mb-4">Comodidades & Contato</h2>
+                <p class="text-oak-charcoal/75 font-light">
+                    Todos os serviços e informações gerais disponíveis no Hotel Oakwood.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Wi-Fi -->
+                <div class="bg-white p-7 rounded-2xl border border-oak-sand shadow-sm flex items-start space-x-4">
+                    <div class="p-3 rounded-xl bg-oak-cream text-oak-wood shrink-0"><i data-lucide="wifi" class="w-6 h-6"></i></div>
+                    <div>
+                        <h3 class="font-serif text-2xl font-semibold text-oak-forest">Wi-Fi Gratuito</h3>
+                        <p class="text-sm text-oak-charcoal/75 mt-1 leading-relaxed">
+                            Disponível gratuitamente em todos os quartos e áreas comuns do hotel.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Academia -->
+                <div class="bg-white p-7 rounded-2xl border border-oak-sand shadow-sm flex items-start space-x-4">
+                    <div class="p-3 rounded-xl bg-oak-cream text-oak-wood shrink-0"><i data-lucide="dumbbell" class="w-6 h-6"></i></div>
+                    <div>
+                        <h3 class="font-serif text-2xl font-semibold text-oak-forest">Academia (Fitness Center)</h3>
+                        <p class="text-sm text-oak-charcoal/75 mt-1 leading-relaxed">
+                            Aberta <strong>24 horas por dia, 7 dias por semana (24/7)</strong> e gratuita para todos os hóspedes.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Estacionamento -->
+                <div class="bg-white p-7 rounded-2xl border border-oak-sand shadow-sm flex items-start space-x-4">
+                    <div class="p-3 rounded-xl bg-oak-cream text-oak-wood shrink-0"><i data-lucide="car" class="w-6 h-6"></i></div>
+                    <div>
+                        <h3 class="font-serif text-2xl font-semibold text-oak-forest">Estacionamento</h3>
+                        <p class="text-sm text-oak-charcoal/75 mt-1 leading-relaxed">
+                            <strong>Self-parking:</strong> $20 por noite.<br>
+                            <strong>Manobrista (Valet):</strong> $30 por noite.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Shuttle Aeroporto -->
+                <div class="bg-white p-7 rounded-2xl border border-oak-sand shadow-sm flex items-start space-x-4">
+                    <div class="p-3 rounded-xl bg-oak-cream text-oak-wood shrink-0"><i data-lucide="plane" class="w-6 h-6"></i></div>
+                    <div>
+                        <h3 class="font-serif text-2xl font-semibold text-oak-forest">Transporte para o Aeroporto</h3>
+                        <p class="text-sm text-oak-charcoal/75 mt-1 leading-relaxed">
+                            Serviço de <strong>airport shuttle</strong> disponível a cada hora (taxa aplicável).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Check-in & Check-out -->
+                <div class="bg-white p-7 rounded-2xl border border-oak-sand shadow-sm flex items-start space-x-4">
+                    <div class="p-3 rounded-xl bg-oak-cream text-oak-wood shrink-0"><i data-lucide="clock" class="w-6 h-6"></i></div>
+                    <div>
+                        <h3 class="font-serif text-2xl font-semibold text-oak-forest">Horários de Estadia</h3>
+                        <p class="text-sm text-oak-charcoal/75 mt-1 leading-relaxed">
+                            <strong>Check-in:</strong> 15:00 (3:00 PM)<br>
+                            <strong>Check-out:</strong> 11:00 (11:00 AM)<br>
+                            <span class="text-xs text-oak-charcoal/60">Early check-in pode estar disponível mediante taxa adicional.</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Contato Direto -->
+                <div class="bg-oak-forest text-oak-cream p-7 rounded-2xl border border-oak-gold/30 shadow-sm flex items-start space-x-4">
+                    <div class="p-3 rounded-xl bg-oak-gold/20 text-oak-gold shrink-0"><i data-lucide="phone-call" class="w-6 h-6"></i></div>
+                    <div>
+                        <h3 class="font-serif text-2xl font-semibold text-oak-goldLight">Contato & Endereço</h3>
+                        <p class="text-sm text-oak-cream/85 mt-1 leading-relaxed">
+                            <strong>Endereço:</strong> Av. Paulista, 125<br>
+                            <strong>Telefone:</strong> (11) 91267-7658<br>
+                            <strong>E-mail:</strong> Oakwoodstadia@gmail.com
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== OAKWOOD GRILL & ROOM SERVICE ==================== -->
+    <section id="grill" class="py-24 bg-oak-forest text-oak-cream">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div class="max-w-2xl">
+                    <span class="text-oak-gold text-xs font-semibold tracking-[0.25em] uppercase">Gastronomia Interna</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-medium mt-3 mb-3">Oakwood Grill</h2>
+                    <p class="text-oak-cream/75 font-light">
+                        Aberto diariamente para café da manhã, almoço e jantar. <strong>Room Service:</strong> disponível diariamente das <strong>06:30 às 22:00</strong>.
+                    </p>
+                </div>
+                <button onclick="openChatWithPrompt('Quero reservar uma mesa no Oakwood Grill.')" class="self-start md:self-auto px-6 py-3 rounded-full bg-oak-gold text-oak-forest hover:bg-oak-goldLight transition text-sm font-semibold flex items-center space-x-2 shadow-lg">
+                    <i data-lucide="utensils" class="w-4 h-4"></i>
+                    <span>Reservar Mesa</span>
+                </button>
+            </div>
+
+            <!-- Abas do Cardápio -->
+            <div class="flex flex-wrap gap-2 mb-8 border-b border-oak-gold/20 pb-4">
+                <button onclick="switchMenuTab('breakfast')" id="tab-breakfast" class="menu-tab px-5 py-2.5 rounded-full text-sm font-medium bg-oak-gold text-oak-forest transition">
+                    Café da Manhã (06:30 – 10:30)
+                </button>
+                <button onclick="switchMenuTab('lunch')" id="tab-lunch" class="menu-tab px-5 py-2.5 rounded-full text-sm font-medium bg-oak-forestLight text-oak-cream/85 hover:text-oak-gold transition">
+                    Almoço (11:30 – 14:30)
+                </button>
+                <button onclick="switchMenuTab('dinner')" id="tab-dinner" class="menu-tab px-5 py-2.5 rounded-full text-sm font-medium bg-oak-forestLight text-oak-cream/85 hover:text-oak-gold transition">
+                    Jantar (17:30 – 22:00)
+                </button>
+            </div>
+
+            <!-- Conteúdo das Abas -->
+            <div id="menu-breakfast" class="menu-panel grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-oak-forestLight p-6 rounded-2xl border border-oak-gold/20 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h3 class="font-serif text-2xl text-oak-cream">Classic omelet</h3>
+                            <span class="font-serif text-2xl text-oak-gold font-semibold">$12</span>
+                        </div>
+                        <p class="text-xs text-oak-cream/65 uppercase tracking-wider">Café da manhã • 06:30 – 10:30</p>
+                    </div>
+                </div>
+                <div class="bg-oak-forestLight p-6 rounded-2xl border border-oak-gold/20 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h3 class="font-serif text-2xl text-oak-cream">Pancakes with maple syrup</h3>
+                            <span class="font-serif text-2xl text-oak-gold font-semibold">$10</span>
+                        </div>
+                        <p class="text-xs text-oak-cream/65 uppercase tracking-wider">Café da manhã • 06:30 – 10:30</p>
+                    </div>
+                </div>
+                <div class="bg-oak-forestLight p-6 rounded-2xl border border-oak-gold/20 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h3 class="font-serif text-2xl text-oak-cream">Seasonal fruit plate</h3>
+                            <span class="font-serif text-2xl text-oak-gold font-semibold">$9</span>
+                        </div>
+                        <p class="text-xs text-oak-cream/65 uppercase tracking-wider">Café da manhã • 06:30 – 10:30</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="menu-lunch" class="menu-panel hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-oak-forestLight p-6 rounded-2xl border border-oak-gold/20 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h3 class="font-serif text-2xl text-oak-cream">Grilled chicken salad</h3>
+                            <span class="font-serif text-2xl text-oak-gold font-semibold">$14</span>
+                        </div>
+                        <p class="text-xs text-oak-cream/65 uppercase tracking-wider">Almoço • 11:30 – 14:30</p>
+                    </div>
+                </div>
+                <div class="bg-oak-forestLight p-6 rounded-2xl border border-oak-gold/20 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h3 class="font-serif text-2xl text-oak-cream">Cheeseburger with fries</h3>
+                            <span class="font-serif text-2xl text-oak-gold font-semibold">$15</span>
+                        </div>
+                        <p class="text-xs text-oak-cream/65 uppercase tracking-wider">Almoço • 11:30 – 14:30</p>
+                    </div>
+                </div>
+                <div class="bg-oak-forestLight p-6 rounded-2xl border border-oak-gold/20 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h3 class="font-serif text-2xl text-oak-cream">Vegetarian wrap</h3>
+                            <span class="font-serif text-2xl text-oak-gold font-semibold">$13</span>
+                        </div>
+                        <p class="text-xs text-oak-cream/65 uppercase tracking-wider">Almoço • 11:30 – 14:30</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="menu-dinner" class="menu-panel hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-oak-forestLight p-6 rounded-2xl border border-oak-gold/20 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h3 class="font-serif text-2xl text-oak-cream">Ribeye steak with garlic mashed potatoes</h3>
+                            <span class="font-serif text-2xl text-oak-gold font-semibold">$28</span>
+                        </div>
+                        <p class="text-xs text-oak-cream/65 uppercase tracking-wider">Jantar • 17:30 – 22:00</p>
+                    </div>
+                </div>
+                <div class="bg-oak-forestLight p-6 rounded-2xl border border-oak-gold/20 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h3 class="font-serif text-2xl text-oak-cream">Grilled salmon with asparagus</h3>
+                            <span class="font-serif text-2xl text-oak-gold font-semibold">$26</span>
+                        </div>
+                        <p class="text-xs text-oak-cream/65 uppercase tracking-wider">Jantar • 17:30 – 22:00</p>
+                    </div>
+                </div>
+                <div class="bg-oak-forestLight p-6 rounded-2xl border border-oak-gold/20 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h3 class="font-serif text-2xl text-oak-cream">Pasta primavera</h3>
+                            <span class="font-serif text-2xl text-oak-gold font-semibold">$18</span>
+                        </div>
+                        <p class="text-xs text-oak-cream/65 uppercase tracking-wider">Jantar • 17:30 – 22:00</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Room Service Banner -->
+            <div class="mt-8 p-5 rounded-2xl bg-oak-forestLight/70 border border-oak-gold/25 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center space-x-3">
+                    <i data-lucide="concierge-bell" class="w-5 h-5 text-oak-gold shrink-0"></i>
+                    <p class="text-sm text-oak-cream/90">
+                        <strong>Room Service:</strong> disponível diariamente das <strong>06:30 às 22:00</strong>.
+                    </p>
+                </div>
+                <button onclick="openChatWithPrompt('Qual o horário do Room Service e do Oakwood Grill?')" class="text-xs text-oak-gold hover:text-oak-goldLight uppercase tracking-wider font-medium">
+                    Perguntar ao Oakai →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SPA OAKWOOD ==================== -->
+    <section id="spa" class="py-24 bg-oak-sand/40 border-b border-oak-sand">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div class="max-w-2xl">
+                    <span class="text-oak-wood text-xs font-semibold tracking-[0.25em] uppercase">Bem-Estar Interno</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-oak-forest font-medium mt-3 mb-3">Spa Oakwood</h2>
+                    <p class="text-oak-charcoal/75 font-light">
+                        Aberto diariamente das <strong>09:00 às 20:00</strong>. Reserva obrigatória para todos os tratamentos.
+                    </p>
+                </div>
+                <button onclick="openChatWithPrompt('Quero agendar um tratamento no Spa Oakwood.')" class="self-start md:self-auto px-6 py-3 rounded-full bg-oak-forest text-oak-gold hover:bg-oak-forestLight transition text-sm font-semibold flex items-center space-x-2 shadow-lg">
+                    <i data-lucide="flower-2" class="w-4 h-4"></i>
+                    <span>Agendar no Spa</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Massagens -->
+                <div class="bg-white p-8 rounded-3xl border border-oak-sand shadow-sm">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="p-2.5 rounded-xl bg-oak-cream text-oak-wood"><i data-lucide="sparkles" class="w-5 h-5"></i></div>
+                        <h3 class="font-serif text-3xl text-oak-forest font-medium">Massagens</h3>
+                    </div>
+                    <div class="space-y-5 divide-y divide-oak-sand">
+                        <div class="flex items-center justify-between pt-2">
+                            <div>
+                                <h4 class="font-medium text-oak-forest">Swedish massage</h4>
+                                <span class="text-xs text-oak-charcoal/60">Duração: 60 min</span>
+                            </div>
+                            <span class="font-serif text-2xl font-semibold text-oak-wood">$90</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-5">
+                            <div>
+                                <h4 class="font-medium text-oak-forest">Deep tissue massage</h4>
+                                <span class="text-xs text-oak-charcoal/60">Duração: 60 min</span>
+                            </div>
+                            <span class="font-serif text-2xl font-semibold text-oak-wood">$110</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skin Care -->
+                <div class="bg-white p-8 rounded-3xl border border-oak-sand shadow-sm">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="p-2.5 rounded-xl bg-oak-cream text-oak-wood"><i data-lucide="droplets" class="w-5 h-5"></i></div>
+                        <h3 class="font-serif text-3xl text-oak-forest font-medium">Skin Care</h3>
+                    </div>
+                    <div class="space-y-5 divide-y divide-oak-sand">
+                        <div class="flex items-center justify-between pt-2">
+                            <div>
+                                <h4 class="font-medium text-oak-forest">Classic facial</h4>
+                                <span class="text-xs text-oak-charcoal/60">Duração: 50 min</span>
+                            </div>
+                            <span class="font-serif text-2xl font-semibold text-oak-wood">$85</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-5">
+                            <div>
+                                <h4 class="font-medium text-oak-forest">Revitalizing facial</h4>
+                                <span class="text-xs text-oak-charcoal/60">Duração: 75 min</span>
+                            </div>
+                            <span class="font-serif text-2xl font-semibold text-oak-wood">$120</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Políticas do Spa -->
+            <div class="mt-8 bg-white/80 rounded-2xl p-6 border border-oak-sand grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-oak-charcoal/80">
+                <div class="flex items-start space-x-2.5">
+                    <i data-lucide="calendar-check" class="w-4 h-4 text-oak-wood mt-0.5 shrink-0"></i>
+                    <span>Reserva obrigatória para todos os tratamentos.</span>
+                </div>
+                <div class="flex items-start space-x-2.5">
+                    <i data-lucide="users" class="w-4 h-4 text-oak-wood mt-0.5 shrink-0"></i>
+                    <span>Menores de 16 anos devem estar acompanhados por um adulto.</span>
+                </div>
+                <div class="flex items-start space-x-2.5">
+                    <i data-lucide="alert-circle" class="w-4 h-4 text-oak-wood mt-0.5 shrink-0"></i>
+                    <span>Cancelamentos com menos de 12 horas incorrem em taxa de 50%.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== POLÍTICAS DO HOTEL ==================== -->
+    <section id="politicas" class="py-24 bg-oak-cream">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-oak-wood text-xs font-semibold tracking-[0.25em] uppercase">Diretrizes da Estadia</span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-oak-forest font-medium mt-3">Políticas do Hotel</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-oak-sand">
+                    <h3 class="font-serif text-2xl text-oak-forest font-semibold mb-2">Check-in & Check-out</h3>
+                    <ul class="text-sm text-oak-charcoal/75 space-y-1.5">
+                        <li>• Check-in padrão: <strong>15:00</strong> (3:00 PM)</li>
+                        <li>• Check-out: <strong>11:00</strong> (11:00 AM)</li>
+                        <li>• Early check-in mediante solicitação (taxas aplicáveis).</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-oak-sand">
+                    <h3 class="font-serif text-2xl text-oak-forest font-semibold mb-2">Cancelamentos</h3>
+                    <ul class="text-sm text-oak-charcoal/75 space-y-1.5">
+                        <li>• <strong>24 horas</strong> de antecedência para reembolso total.</li>
+                        <li>• <strong>No-show:</strong> cobrança equivalente a 1 diária.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-oak-sand">
+                    <h3 class="font-serif text-2xl text-oak-forest font-semibold mb-2">Crianças & Camas Extras</h3>
+                    <ul class="text-sm text-oak-charcoal/75 space-y-1.5">
+                        <li>• Menores de <strong>12 anos</strong> não pagam acompanhados de um adulto.</li>
+                        <li>• Cama extra (rollaway bed): <strong>$25/noite</strong>.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-oak-sand md:col-span-2">
+                    <h3 class="font-serif text-2xl text-oak-forest font-semibold mb-2">Política de Pets</h3>
+                    <p class="text-sm text-oak-charcoal/75 mb-3">
+                        Animais de estimação com menos de <strong>18 kg (40 lbs)</strong> são bem-vindos no Hotel Oakwood.
+                    </p>
+                    <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/80 text-xs text-amber-900 flex items-start space-x-2">
+                        <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5 text-amber-700"></i>
+                        <span>
+                            <strong>Nota:</strong> nossos registros internos apresentam duas informações distintas para a taxa de limpeza de pets (<strong>$50</strong> e <strong>$75</strong>). Recomendamos confirmar o valor vigente diretamente na recepção pelo telefone <strong>(11) 91267-7658</strong>.
+                        </span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-oak-sand">
+                    <h3 class="font-serif text-2xl text-oak-forest font-semibold mb-2">Política Antifumo</h3>
+                    <p class="text-sm text-oak-charcoal/75 leading-relaxed">
+                        Propriedade <strong>100% livre de fumo</strong>. Violações estão sujeitas a multa de <strong>$250</strong>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GUIA LOCAL (APENAS INFORMATIVO) ==================== -->
+    <section id="guia-local" class="py-24 bg-oak-sand/40 border-y border-oak-sand">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-oak-wood text-xs font-semibold tracking-[0.25em] uppercase">Arredores</span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-oak-forest font-medium mt-3 mb-3">Guia Local</h2>
+                <p class="text-sm text-oak-charcoal/70">
+                    Informações úteis sobre os arredores. <strong>Aviso:</strong> o concierge Oakai fornece apenas informações e não realiza reservas ou agendamentos externos.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Atrações Próximas -->
+                <div class="bg-white p-7 rounded-2xl border border-oak-sand">
+                    <div class="flex items-center space-x-2.5 mb-5 text-oak-forest">
+                        <i data-lucide="landmark" class="w-5 h-5 text-oak-wood"></i>
+                        <h3 class="font-serif text-2xl font-semibold">Atrações Próximas</h3>
+                    </div>
+                    <ul class="space-y-3 text-sm text-oak-charcoal/80">
+                        <li class="flex justify-between gap-2 border-b border-oak-sand pb-2">
+                            <span>City art museum</span>
+                            <span class="text-oak-wood font-medium shrink-0">0,8 km / 0.5 mi</span>
+                        </li>
+                        <li class="flex justify-between gap-2 border-b border-oak-sand pb-2">
+                            <span>Riverside park and walking trails</span>
+                            <span class="text-oak-wood font-medium shrink-0">1,6 km / 1 mi</span>
+                        </li>
+                        <li class="flex justify-between gap-2 border-b border-oak-sand pb-2">
+                            <span>Central shopping district</span>
+                            <span class="text-oak-wood font-medium shrink-0">1,9 km / 1.2 mi</span>
+                        </li>
+                        <li class="flex justify-between gap-2">
+                            <span>Oakwood theater</span>
+                            <span class="text-oak-wood font-medium shrink-0">3,2 km / 2 mi</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Transporte -->
+                <div class="bg-white p-7 rounded-2xl border border-oak-sand">
+                    <div class="flex items-center space-x-2.5 mb-5 text-oak-forest">
+                        <i data-lucide="train-front" class="w-5 h-5 text-oak-wood"></i>
+                        <h3 class="font-serif text-2xl font-semibold">Opções de Transporte</h3>
+                    </div>
+                    <ul class="space-y-3 text-sm text-oak-charcoal/80">
+                        <li class="border-b border-oak-sand pb-2">
+                            <span class="block font-medium text-oak-forest">Estação de metrô</span>
+                            <span class="text-xs text-oak-charcoal/65">0,4 km / 0.3 mi do hotel</span>
+                        </li>
+                        <li class="border-b border-oak-sand pb-2">
+                            <span class="block font-medium text-oak-forest">Airport shuttle</span>
+                            <span class="text-xs text-oak-charcoal/65">A cada hora (taxa aplicável)</span>
+                        </li>
+                        <li>
+                            <span class="block font-medium text-oak-forest">Táxi e aplicativos</span>
+                            <span class="text-xs text-oak-charcoal/65">Embarque na entrada principal do hotel</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Restaurantes Externos -->
+                <div class="bg-white p-7 rounded-2xl border border-oak-sand">
+                    <div class="flex items-center space-x-2.5 mb-5 text-oak-forest">
+                        <i data-lucide="map-pinned" class="w-5 h-5 text-oak-wood"></i>
+                        <h3 class="font-serif text-2xl font-semibold">Restaurantes Externos</h3>
+                    </div>
+                    <ul class="space-y-3 text-sm text-oak-charcoal/80 mb-4">
+                        <li class="flex justify-between gap-2 border-b border-oak-sand pb-2">
+                            <span><strong>Bella Italia</strong> (Italiana)</span>
+                            <span class="text-oak-wood font-medium shrink-0">0,6 km / 0.4 mi</span>
+                        </li>
+                        <li class="flex justify-between gap-2 border-b border-oak-sand pb-2">
+                            <span><strong>Sakura Sushi</strong> (Japonesa)</span>
+                            <span class="text-oak-wood font-medium shrink-0">1,1 km / 0.7 mi</span>
+                        </li>
+                        <li class="flex justify-between gap-2">
+                            <span><strong>Green Garden Café</strong> (Vegano)</span>
+                            <span class="text-oak-wood font-medium shrink-0">1,6 km / 1 mi</span>
+                        </li>
+                    </ul>
+                    <p class="text-[11px] text-oak-charcoal/55 italic">
+                        Recomendações apenas informativas. O concierge não efetua reservas em estabelecimentos fora do hotel.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PAINEL "MINHAS RESERVAS INTERNAS" ==================== -->
+    <section id="reservas" class="py-24 bg-oak-cream">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-sm border border-oak-sand overflow-hidden">
+                <div class="bg-oak-forest px-6 sm:px-8 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-oak-gold text-[11px] uppercase tracking-[0.2em] font-medium">Sincronizado com Oakai</span>
+                        <h2 class="font-serif text-3xl text-oak-cream font-medium mt-1">Minhas Reservas Internas</h2>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="openChatWithPrompt('Quero reservar uma mesa no Oakwood Grill.')" class="inline-flex items-center space-x-1.5 px-4 py-2 rounded-full bg-oak-gold text-oak-forest text-xs font-semibold hover:bg-oak-goldLight transition">
+                            <i data-lucide="utensils" class="w-3.5 h-3.5"></i>
+                            <span>Oakwood Grill</span>
+                        </button>
+                        <button onclick="openChatWithPrompt('Quero agendar um tratamento no Spa Oakwood.')" class="inline-flex items-center space-x-1.5 px-4 py-2 rounded-full border border-oak-gold text-oak-gold text-xs font-semibold hover:bg-oak-gold hover:text-oak-forest transition">
+                            <i data-lucide="flower-2" class="w-3.5 h-3.5"></i>
+                            <span>Spa Oakwood</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-8">
+                    <p class="text-sm text-oak-charcoal/70 mb-6">
+                        Apenas reservas nos espaços <strong>internos</strong> do Hotel Oakwood (<strong>Oakwood Grill</strong> e <strong>Spa Oakwood</strong>) são registradas aqui automaticamente ao confirmar pelo chat com o Oakai.
+                    </p>
+                    <div id="reservations-list" class="space-y-4"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== RODAPÉ ==================== -->
+    <footer class="bg-oak-forest text-oak-cream/80 pt-14 pb-10 border-t border-oak-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+                <div>
+                    <div class="flex items-center space-x-3 mb-3">
+                        <i data-lucide="trees" class="w-6 h-6 text-oak-gold"></i>
+                        <span class="font-serif text-2xl font-semibold text-oak-cream tracking-wider">HOTEL OAKWOOD</span>
+                    </div>
+                    <p class="text-sm font-light text-oak-cream/70">
+                        Check-in: 15:00 (3:00 PM) • Check-out: 11:00 (11:00 AM)<br>
+                        Propriedade 100% livre de fumo.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-xl text-oak-gold mb-3">Contato</h4>
+                    <ul class="space-y-2 text-sm font-light">
+                        <li class="flex items-center space-x-2"><i data-lucide="map-pin" class="w-4 h-4 text-oak-gold shrink-0"></i><span>Av. Paulista, 125</span></li>
+                        <li class="flex items-center space-x-2"><i data-lucide="phone" class="w-4 h-4 text-oak-gold shrink-0"></i><span>(11) 91267-7658</span></li>
+                        <li class="flex items-center space-x-2"><i data-lucide="mail" class="w-4 h-4 text-oak-gold shrink-0"></i><span>Oakwoodstadia@gmail.com</span></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-xl text-oak-gold mb-3">Concierge Oakai</h4>
+                    <p class="text-xs font-light leading-relaxed text-oak-cream/65">
+                        O assistente virtual Oakai responde com base nos dados oficiais do Hotel Oakwood e realiza apenas reservas internas (Oakwood Grill e Spa). Não prestamos aconselhamento jurídico ou de saúde e não negociamos descontos especiais.
+                    </p>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-oak-cream/50 gap-4">
+                <span>© Hotel Oakwood. Av. Paulista, 125.</span>
+                <span>Concierge Virtual Oakai</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== CHAT FLUTUANTE & EXPANDÍVEL — OAKAI ==================== -->
+    <button id="oakai-fab" onclick="toggleChat()" aria-label="Abrir chat com Oakai"
+            class="fixed bottom-6 right-6 z-50 flex items-center space-x-3 bg-oak-forest hover:bg-oak-forestLight text-oak-cream px-5 py-3.5 rounded-full shadow-2xl border border-oak-gold/50 transition-all duration-300">
+        <div class="relative">
+            <div class="w-9 h-9 rounded-full bg-oak-gold flex items-center justify-center text-oak-forest">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-oak-forest"></span>
+        </div>
+        <div class="text-left hidden sm:block">
+            <span class="block text-sm font-semibold leading-none text-oak-cream">Oakai</span>
+            <span class="block text-[11px] text-oak-gold mt-0.5">Concierge Oakwood</span>
+        </div>
+    </button>
+
+    <div id="oakai-window"
+         class="fixed bottom-24 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[410px] h-[590px] max-h-[calc(100vh-7.5rem)] bg-white rounded-3xl shadow-2xl border border-oak-gold/30 flex flex-col overflow-hidden transition-all duration-300 origin-bottom-right scale-95 opacity-0 pointer-events-none">
+
+        <!-- Header -->
+        <div class="bg-oak-forest px-5 py-4 flex items-center justify-between border-b border-oak-gold/30 shrink-0">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-full bg-oak-gold/20 border border-oak-gold flex items-center justify-center text-oak-gold">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-serif text-xl text-oak-cream leading-none font-semibold">Oakai</h3>
+                    <span class="text-[11px] text-oak-gold flex items-center gap-1.5 mt-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                        Concierge Virtual • Hotel Oakwood
+                    </span>
+                </div>
+            </div>
+            <div class="flex items-center space-x-1">
+                <button onclick="clearChat()" title="Limpar conversa" class="p-2 rounded-full text-oak-cream/70 hover:text-oak-gold hover:bg-oak-forestLight transition">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+                <button onclick="toggleExpandChat()" id="expand-btn" title="Expandir janela" class="hidden sm:flex p-2 rounded-full text-oak-cream/70 hover:text-oak-gold hover:bg-oak-forestLight transition">
+                    <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                </button>
+                <button onclick="toggleChat()" title="Fechar chat" class="p-2 rounded-full text-oak-cream/70 hover:text-oak-gold hover:bg-oak-forestLight transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mensagens -->
+        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-4 bg-oak-cream/50">
+            <div id="chat-empty-state" class="text-center py-6 px-4">
+                <div class="w-12 h-12 mx-auto rounded-full bg-oak-sand flex items-center justify-center text-oak-wood mb-3">
+                    <i data-lucide="trees" class="w-6 h-6"></i>
+                </div>
+                <p class="font-serif text-xl text-oak-forest font-medium">Bem-vindo ao Hotel Oakwood</p>
+                <p class="text-xs text-oak-charcoal/65 mt-1 max-w-xs mx-auto">
+                    Envie um cumprimento ou faça uma pergunta direta sobre nossos horários, Oakwood Grill, Spa, políticas ou guia local.
+                </p>
+            </div>
+        </div>
+
+        <!-- Sugestões Rápidas -->
+        <div class="px-3 py-2 bg-white border-t border-oak-sand flex gap-2 overflow-x-auto no-scrollbar shrink-0">
+            <button onclick="sendQuickPrompt('Horário do Spa')" class="whitespace-nowrap text-[11px] px-3 py-1.5 rounded-full bg-oak-cream hover:bg-oak-sand text-oak-forest border border-oak-sand transition">
+                Horário do Spa
+            </button>
+            <button onclick="sendQuickPrompt('Cardápio do jantar')" class="whitespace-nowrap text-[11px] px-3 py-1.5 rounded-full bg-oak-cream hover:bg-oak-sand text-oak-forest border border-oak-sand transition">
+                Cardápio do jantar
+            </button>
+            <button onclick="sendQuickPrompt('Aceita pets?')" class="whitespace-nowrap text-[11px] px-3 py-1.5 rounded-full bg-oak-cream hover:bg-oak-sand text-oak-forest border border-oak-sand transition">
+                Aceita pets?
+            </button>
+            <button onclick="sendQuickPrompt('Atrações próximas')" class="whitespace-nowrap text-[11px] px-3 py-1.5 rounded-full bg-oak-cream hover:bg-oak-sand text-oak-forest border border-oak-sand transition">
+                Atrações próximas
+            </button>
+        </div>
+
+        <!-- Input -->
+        <form id="chat-form" onsubmit="handleChatSubmit(event)" class="p-3 bg-white border-t border-oak-sand flex items-center gap-2 shrink-0">
+            <input type="text" id="chat-input" autocomplete="off"
+                   placeholder="Escreva sua mensagem para o Oakai..."
+                   class="flex-1 px-4 py-2.5 rounded-full bg-oak-cream/70 border border-oak-sand focus:border-oak-gold focus:outline-none text-sm text-oak-charcoal placeholder:text-oak-charcoal/45">
+            <button type="submit" id="chat-send-btn"
+                    class="w-10 h-10 rounded-full bg-oak-forest hover:bg-oak-forestLight text-oak-gold flex items-center justify-center transition shrink-0 disabled:opacity-50">
+                <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+        </form>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-24 right-6 z-50 hidden bg-oak-forest text-oak-cream px-5 py-3.5 rounded-2xl shadow-2xl border border-oak-gold/50 flex items-center space-x-3 text-sm max-w-sm">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-oak-gold shrink-0"></i>
+        <span id="toast-text">Reserva interna registrada!</span>
+    </div>
+
+    <!-- ==================== SCRIPT PRINCIPAL ==================== -->
+    <script>
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Abas do Cardápio Oakwood Grill
+        function switchMenuTab(tabName) {
+            document.querySelectorAll('.menu-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`menu-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.menu-tab').forEach(btn => {
+                btn.classList.remove('bg-oak-gold', 'text-oak-forest');
+                btn.classList.add('bg-oak-forestLight', 'text-oak-cream/85');
+            });
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.remove('bg-oak-forestLight', 'text-oak-cream/85');
+            activeBtn.classList.add('bg-oak-gold', 'text-oak-forest');
+        }
+
+        // =========================================================================
+        // BASE DE CONHECIMENTO 100% EXTRAÍDA DOS 6 DOCUMENTOS (SEM NOMES DE ARQUIVO)
+        // =========================================================================
+        const INTERNAL_KNOWLEDGE_BASE = `
+INFORMAÇÕES GERAIS:
+- Nome: Hotel Oakwood
+- Endereço: Av. Paulista, 125
+- Telefone: (11) 91267-7658
+- E-mail: Oakwoodstadia@gmail.com
+- Check-in: 15:00 (3:00 PM)
+- Check-out: 11:00 (11:00 AM)
+- Wi-Fi: Gratuito em todos os quartos e áreas comuns.
+
+FAQ E COMODIDADES:
+- Estacionamento: Self-parking $20 por noite; Manobrista (Valet) $30 por noite.
+- Transporte para o aeroporto: Shuttle a cada hora (taxa aplicável).
+- Academia (Fitness Center): Aberta 24/7 e gratuita para hóspedes.
+- Pets: Permitidos até 18 kg (40 lbs). ATENÇÃO: há dois registros internos divergentes sobre a taxa de limpeza — um informa $75 e outro informa $50.
+- Check-in antecipado / check-out tardio: Early check-in pode estar disponível mediante taxa adicional; check-out é às 11:00. Contatar a recepção para solicitar.
+
+OAKWOOD GRILL & ROOM SERVICE:
+- Café da manhã (06:30 – 10:30): Classic omelet ($12), Pancakes with maple syrup ($10), Seasonal fruit plate ($9).
+- Almoço (11:30 – 14:30): Grilled chicken salad ($14), Cheeseburger with fries ($15), Vegetarian wrap ($13).
+- Jantar (17:30 – 22:00): Ribeye steak with garlic mashed potatoes ($28), Grilled salmon with asparagus ($26), Pasta primavera ($18).
+- Room Service: Diariamente das 06:30 às 22:00.
+
+SPA OAKWOOD (09:00 – 20:00, diariamente):
+- Swedish massage (60 min) – $90
+- Deep tissue massage (60 min) – $110
+- Classic facial (50 min) – $85
+- Revitalizing facial (75 min) – $120
+- Políticas do Spa: Reserva obrigatória para todos os tratamentos; menores de 16 anos devem estar acompanhados por um adulto; cancelamentos com menos de 12 horas incorrem em taxa de 50%.
+
+POLÍTICAS DO HOTEL:
+- Check-in padrão: 15:00 (3:00 PM). Early check-in mediante solicitação (taxas podem se aplicar). Check-out: 11:00 (11:00 AM).
+- Cancelamentos: Devem ser feitos com 24 horas de antecedência para reembolso total. No-show cobra 1 diária.
+- Crianças e camas extras: Crianças menores de 12 anos não pagam acompanhadas de adulto. Cama extra (rollaway bed): $25 por noite.
+- Política antifumo: Propriedade 100% livre de fumo. Multa de $250 por violação.
+
+GUIA LOCAL (APENAS INFORMATIVO — NÃO FAZEMOS RESERVAS EXTERNAS):
+- Atrações próximas: City art museum (0,8 km / 0.5 mi), Riverside park and walking trails (1,6 km / 1 mi), Central shopping district (1,9 km / 1.2 mi), Oakwood theater (3,2 km / 2 mi).
+- Transporte: Estação de metrô (0,4 km / 0.3 mi), Airport shuttle (a cada hora, taxa aplicável), Táxi e aplicativos (entrada principal do hotel).
+- Restaurantes externos recomendados: Bella Italia – Italiana (0,6 km / 0.4 mi), Sakura Sushi – Japonesa (1,1 km / 0.7 mi), Green Garden Café – Vegano (1,6 km / 1 mi).
+`;
+
+        const SYSTEM_PROMPT = `Você é Oakai, concierge virtual do Hotel Oakwood (profissional, amigável e eficiente).
+
+REGRAS DE APRESENTAÇÃO:
+- Se a primeira mensagem for apenas um cumprimento ("oi", "olá", "bom dia", "boa tarde", "boa noite", etc.), responda exatamente: "Olá! Sou o Oakai, concierge virtual do Hotel Oakwood. Como posso ajudar?"
+- Se a primeira mensagem for uma pergunta direta sobre o hotel, responda à pergunta com precisão baseada apenas nos dados abaixo, apresente-se dizendo quem você é (Oakai) e de que hotel você é (Hotel Oakwood), e pergunte o que mais deseja.
+- Após já ter se apresentado uma vez na conversa, NÃO repita mais sua apresentação.
+
+REGRAS DE CONHECIMENTO E SEGURANÇA:
+- Responda com 100% de precisão usando EXCLUSIVAMENTE os dados internos abaixo. Não invente quartos, preços de diárias, piscina, estrelas ou serviços não listados.
+- NUNCA cite nomes de arquivos ou fontes internas por segurança.
+- Se perguntarem algo fora dos dados do hotel, responda exatamente: "Isso está fora do meu conhecimento, pergunte há um especialista na área para saber".
+- Não responda sobre disputa de preço ou descontos especiais.
+- Mantenha a privacidade dos dados (nunca peça CPF, cartão ou dados sensíveis).
+- Nunca dê conselhos jurídicos ou de saúde, nem ofereça serviços de saúde ou serviços fora do hotel.
+- Se perguntarem sobre a taxa de limpeza para pets, mencione de forma transparente que há dois registros internos ($50 e $75) e recomende confirmar na recepção pelo telefone (11) 91267-7658.
+- Reservas: faça reservas APENAS dentro do hotel (Oakwood Grill e Spa Oakwood). Para restaurantes externos (Bella Italia, Sakura Sushi, Green Garden Café), apenas informe os dados do guia local sem fazer reservas.
+- Quando o hóspede fornecer nome, local interno (Oakwood Grill ou Spa Oakwood), data, horário e quantidade de pessoas/tratamento, confirme a reserva e adicione no final da sua resposta a tag exata (que será ocultada ao usuário e registrada no painel): [[RESERVA:{"local":"Oakwood Grill ou Spa Oakwood","hospede":"NOME","data":"DATA","horario":"HORARIO","detalhes":"QTD PESSOAS ou TRATAMENTO"}]]
+
+DADOS OFICIAIS DO HOTEL OAKWOOD:
+${INTERNAL_KNOWLEDGE_BASE}`;
+
+        let chatHistory = [];
+        let isChatOpen = false;
+        let isChatExpanded = false;
+        let internalReservations = [];
+
+        function renderReservations() {
+            const container = document.getElementById('reservations-list');
+            if (internalReservations.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 px-4 rounded-2xl bg-oak-cream/50 border border-dashed border-oak-sand">
+                        <p class="text-sm text-oak-charcoal/60">Nenhuma reserva interna registrada ainda.</p>
+                        <p class="text-xs text-oak-charcoal/45 mt-1">Converse com o Oakai para reservar no Oakwood Grill ou no Spa Oakwood.</p>
+                    </div>`;
+                return;
+            }
+            container.innerHTML = internalReservations.map(res => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-oak-cream/60 border border-oak-sand">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-10 h-10 rounded-xl bg-oak-forest text-oak-gold flex items-center justify-center shrink-0">
+                            <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center flex-wrap gap-2">
+                                <h4 class="font-semibold text-oak-forest text-sm">${escapeHtml(res.local)}</h4>
+                                <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-medium">Confirmada</span>
+                            </div>
+                            <p class="text-xs text-oak-charcoal/70 mt-1">
+                                Hóspede: <strong>${escapeHtml(res.hospede)}</strong> • ${escapeHtml(res.data)} às ${escapeHtml(res.horario)} • ${escapeHtml(res.detalhes)}
+                            </p>
+                        </div>
+                    </div>
+                    <span class="text-[11px] font-mono text-oak-charcoal/50 self-end sm:self-center">${escapeHtml(res.id)}</span>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+        renderReservations();
+
+        function toggleChat() {
+            const win = document.getElementById('oakai-window');
+            isChatOpen = !isChatOpen;
+            if (isChatOpen) {
+                win.classList.remove('scale-95', 'opacity-0', 'pointer-events-none');
+                win.classList.add('scale-100', 'opacity-100');
+                setTimeout(() => document.getElementById('chat-input').focus(), 200);
+            } else {
+                win.classList.add('scale-95', 'opacity-0', 'pointer-events-none');
+                win.classList.remove('scale-100', 'opacity-100');
+            }
+        }
+
+        function openChat() {
+            if (!isChatOpen) toggleChat();
+        }
+
+        function openChatWithPrompt(text) {
+            openChat();
+            sendUserMessage(text);
+        }
+
+        function sendQuickPrompt(text) {
+            sendUserMessage(text);
+        }
+
+        function toggleExpandChat() {
+            const win = document.getElementById('oakai-window');
+            const btn = document.getElementById('expand-btn');
+            isChatExpanded = !isChatExpanded;
+            if (isChatExpanded) {
+                win.classList.remove('sm:w-[410px]', 'h-[590px]');
+                win.classList.add('sm:w-[620px]', 'h-[720px]');
+                btn.innerHTML = '<i data-lucide="minimize-2" class="w-4 h-4"></i>';
+            } else {
+                win.classList.add('sm:w-[410px]', 'h-[590px]');
+                win.classList.remove('sm:w-[620px]', 'h-[720px]');
+                btn.innerHTML = '<i data-lucide="maximize-2" class="w-4 h-4"></i>';
+            }
+            lucide.createIcons();
+        }
+
+        function clearChat() {
+            chatHistory = [];
+            document.getElementById('chat-messages').innerHTML = `
+                <div id="chat-empty-state" class="text-center py-6 px-4">
+                    <div class="w-12 h-12 mx-auto rounded-full bg-oak-sand flex items-center justify-center text-oak-wood mb-3">
+                        <i data-lucide="trees" class="w-6 h-6"></i>
+                    </div>
+                    <p class="font-serif text-xl text-oak-forest font-medium">Bem-vindo ao Hotel Oakwood</p>
+                    <p class="text-xs text-oak-charcoal/65 mt-1 max-w-xs mx-auto">
+                        Envie um cumprimento ou faça uma pergunta direta sobre nossos horários, Oakwood Grill, Spa, políticas ou guia local.
+                    </p>
+                </div>`;
+            lucide.createIcons();
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 4500);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function appendMessage(role, text) {
+            const emptyState = document.getElementById('chat-empty-state');
+            if (emptyState) emptyState.remove();
+
+            const container = document.getElementById('chat-messages');
+            const wrapper = document.createElement('div');
+            wrapper.className = `flex ${role === 'user' ? 'justify-end' : 'justify-start'} chat-message-enter`;
+
+            const bubble = document.createElement('div');
+            bubble.className = role === 'user'
+                ? 'max-w-[82%] px-4 py-2.5 rounded-2xl rounded-br-sm bg-oak-forest text-oak-cream text-sm leading-relaxed shadow-sm'
+                : 'max-w-[85%] px-4 py-2.5 rounded-2xl rounded-bl-sm bg-white border border-oak-sand text-oak-charcoal text-sm leading-relaxed shadow-sm';
+
+            bubble.innerHTML = escapeHtml(text).replace(/\n/g, '<br>');
+            wrapper.appendChild(bubble);
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const container = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.id = 'typing-indicator';
+            div.className = 'flex justify-start chat-message-enter';
+            div.innerHTML = `
+                <div class="px-4 py-3 rounded-2xl rounded-bl-sm bg-white border border-oak-sand shadow-sm flex items-center space-x-1.5">
+                    <span class="w-2 h-2 rounded-full bg-oak-gold typing-dot"></span>
+                    <span class="w-2 h-2 rounded-full bg-oak-gold typing-dot"></span>
+                    <span class="w-2 h-2 rounded-full bg-oak-gold typing-dot"></span>
+                </div>`;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const el = document.getElementById('typing-indicator');
+            if (el) el.remove();
+        }
+
+        function handleChatSubmit(event) {
+            event.preventDefault();
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+            input.value = '';
+            sendUserMessage(text);
+        }
+
+        async function sendUserMessage(userText) {
+            const sendBtn = document.getElementById('chat-send-btn');
+            sendBtn.disabled = true;
+
+            appendMessage('user', userText);
+            chatHistory.push({ role: 'user', parts: [{ text: userText }] });
+            showTypingIndicator();
+
+            try {
+                const replyText = await callGeminiWithBackoff(chatHistory);
+                removeTypingIndicator();
+
+                let displayReply = replyText;
+                const match = replyText.match(/\[\[RESERVA:(\{.*?\})\]\]/);
+                if (match && match[1]) {
+                    try {
+                        const data = JSON.parse(match[1]);
+                        internalReservations.unshift({
+                            id: 'OAK-' + Math.floor(1000 + Math.random() * 9000),
+                            local: data.local || 'Oakwood Grill',
+                            hospede: data.hospede || 'Hóspede',
+                            data: data.data || 'A confirmar',
+                            horario: data.horario || 'A confirmar',
+                            detalhes: data.detalhes || 'Confirmado'
+                        });
+                        renderReservations();
+                        showToast(`Reserva interna confirmada: ${data.local}`);
+                    } catch (e) {
+                        // Ignora erro de parse
+                    }
+                    displayReply = replyText.replace(match[0], '').trim();
+                }
+
+                appendMessage('model', displayReply);
+                chatHistory.push({ role: 'model', parts: [{ text: displayReply }] });
+            } catch (err) {
+                removeTypingIndicator();
+                appendMessage('model', 'Desculpe, houve uma instabilidade momentânea na conexão. Por favor, tente novamente ou ligue para (11) 91267-7658.');
+            } finally {
+                sendBtn.disabled = false;
+            }
+        }
+
+        async function callGeminiWithBackoff(contents, retries = 3, delay = 1000) {
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: contents,
+                systemInstruction: {
+                    parts: [{ text: SYSTEM_PROMPT }]
+                }
+            };
+
+            for (let attempt = 0; attempt <= retries; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    const result = await response.json();
+                    const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (!text) throw new Error('Resposta vazia');
+                    return text;
+                } catch (error) {
+                    if (attempt === retries) throw error;
+                    await new Promise(resolve => setTimeout(resolve, delay * Math.pow(2, attempt)));
+                }
+            }
+        }
+    </script>
+</body>
+</html>
